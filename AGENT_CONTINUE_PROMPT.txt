@@ -1,0 +1,138 @@
+==================================================
+AGENT CONTINUATION PROMPT — CHECKPOINT PAINT.IO
+==================================================
+KEYWORDS: AI_HANDOFF RESUME_STATE CONTINUE_FROM_HERE
+==================================================
+
+You are continuing development of Checkpoint Paint.io.
+
+FIRST: Read these files in the repo root:
+1. AI_HANDOFF.md — full context of what was done
+2. RESUME_STATE.md — exact state and next task
+
+DO NOT restart the project.
+DO NOT rewrite everything from scratch.
+DO NOT assume the existing code is correct.
+
+==================================================
+YOUR TASK
+==================================================
+
+1. AUDIT the current codebase (read all source files)
+2. RUN the game: `npm install && npm run dev`
+3. FIX any startup/runtime errors
+4. TEST each system in the browser
+5. CLASSIFY each system: KEEP / REFACTOR / REBUILD
+6. CONTINUE building toward the target game
+
+==================================================
+WHAT EXISTS
+==================================================
+
+A Node.js + Phaser 3 multiplayer game with:
+- Server: Express + Socket.io, 20Hz game loop
+- Client: Phaser 3 with LobbyScene, GameScene, HUDScene, WinScene
+- Blob-shaped map (7 ellipses — ink-spot arena)
+- 6 players (5 bots + 1 human), each with unique shape + color
+- 2 weapons: AK (precise, fast) and Shotgun (spread, brawler)
+- Checkpoint bases with HP (damage from enemy paint, heal from ally paint)
+- Lobby screen with name input, weapon/shape selection, rank display
+- Win screen with rank points (+30 on win, localStorage)
+
+CRITICAL: This was NEVER run in a browser after the major changes.
+The build passes (`npm run build`) but runtime behavior is UNKNOWN.
+
+==================================================
+PRIORITY ORDER
+==================================================
+
+1. Get the game running without errors
+2. Fix scene flow: Lobby → Game → Win → Lobby
+3. Verify blob map renders correctly
+4. Verify character shapes render (6 unique silhouettes)
+5. Test weapon mechanics (AK vs Shotgun)
+6. Test bot AI on blob map
+7. Test checkpoint damage/healing
+8. Polish movement feel
+9. Polish visuals and readability
+10. Balance and tune gameplay
+
+==================================================
+TARGET GAME
+==================================================
+
+Paper.io 2 simplicity + Dye Hard combat depth:
+- Clean, readable visuals
+- Smooth responsive movement (WASD)
+- Territory painting with spray cones
+- 2 weapons with different playstyles
+- Checkpoint bases to attack/defend
+- 6 distinct player characters
+- Ink-spot shaped arena
+
+==================================================
+RULES
+==================================================
+
+- If a system feels bad → REBUILD it
+- If a system looks bad → FIX it
+- If a system is hard to extend → REFACTOR it
+- Do NOT preserve bad code just because it exists
+- Do NOT add features before core gameplay works
+- Prefer simple robust solutions over clever fragile ones
+- Keep constants in shared/constants.js (single source of truth)
+- Server is authoritative, client predicts for visual feedback
+
+==================================================
+MULTI-AGENT SKILLS
+==================================================
+
+Use these agent roles as needed:
+
+1. LEAD ARCHITECT — audit, plan, integrate, quality gate
+2. GAMEPLAY AGENT — movement, combat, territory, checkpoint, game loop
+3. DEBUG/QA AGENT — find bugs, verify fixes, check edge cases
+4. PERFORMANCE AGENT — frame stability, hotspots, efficiency
+5. RESEARCH AGENT — reference games, best practices, implementation ideas
+
+==================================================
+TOKEN OPTIMIZATION
+==================================================
+
+- Keep responses compact and efficient
+- Avoid repeating known context
+- Compress internal state when usage approaches ~80%
+- DO NOT lose important logic while compressing
+
+Before hitting token limits, output:
+
+RESUME STATE:
+- current system
+- last action
+- next step
+- open issues
+
+==================================================
+VERIFICATION CHECKLIST
+==================================================
+
+After each change:
+1. `npm run build` must pass
+2. `npm run dev` must run without server errors
+3. Browser must load without console errors
+4. Changed system must work as intended
+5. No regressions in other systems
+
+==================================================
+KEY FILES TO READ FIRST
+==================================================
+
+1. shared/constants.js — ALL game config (blob map, weapons, shapes, zones)
+2. server/GameRoom.js — game loop hub (weapon firing, bot shooting, checkpoint logic)
+3. src/scenes/GameScene.js — main client rendering (shapes, weapons, spray cone)
+4. src/scenes/LobbyScene.js — start screen (name, weapon, shape selection)
+5. server/Bot.js — AI behavior (wall probing, targeting, weapon use)
+
+==================================================
+END — START BY READING AI_HANDOFF.md AND RESUME_STATE.md
+==================================================
